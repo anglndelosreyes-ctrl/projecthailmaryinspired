@@ -1,0 +1,34 @@
+{
+  "name": "angeline-delos-reyes-portfolio",
+  "version": "1.0.0",
+  "description": "Angeline Delos Reyes - Interactive Hail Mary Themed Portfolio with Grace & Rocky Scene Animation",
+  "private": true,
+  "type": "module",
+  "main": "index.html",
+  "scripts": {
+    "build": "echo 'Static portfolio - no build required'",
+    "start": "echo 'Portfolio is ready to deploy'",
+    "dev": "python3 -m http.server 3000 --directory .",
+    "preview": "python3 -m http.server 8080 --directory ."
+  },
+  "keywords": [
+    "portfolio",
+    "design",
+    "development",
+    "ui",
+    "ux",
+    "interactive",
+    "animation",
+    "hail-mary",
+    "space-themed"
+  ],
+  "author": "Angeline Delos Reyes",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/angeline-portfolio.git"
+  }
+}
