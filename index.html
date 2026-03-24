@@ -25,12 +25,12 @@ body{background:var(--void);color:var(--text-primary);font-family:var(--font-dis
 #starfield{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;}
 
 /* SCENE STRIP — fixed at bottom */
-#scene-wrap{position:fixed;bottom:0;left:0;right:0;height:240px;z-index:2;pointer-events:none;}
+#scene-wrap{position:fixed;bottom:0;left:0;right:0;height:280px;z-index:2;pointer-events:none;}
 #scene-canvas{width:100%;height:100%;display:block;}
 
 /* DIALOGUE BUBBLE */
 #dialogue-bubble{
-  position:fixed;bottom:260px;
+  position:fixed;bottom:320px;
   font-family:var(--font-mono);font-size:.68rem;letter-spacing:.04em;
   padding:.75rem 1.25rem;border:1px solid;max-width:260px;line-height:1.55;
   opacity:0;transition:opacity .5s;z-index:10;pointer-events:none;
@@ -53,7 +53,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:2rem 5rem;display:fl
 .nav-links a:hover{color:var(--rocky);}
 .nav-links a:hover::after{transform:scaleX(1);}
 
-#hero{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:0 5rem 280px;overflow:hidden;}
+#hero{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:0 5rem 320px;overflow:hidden;}
 .hero-label{font-family:var(--font-mono);font-size:.7rem;color:var(--rocky);letter-spacing:.3em;text-transform:uppercase;margin-bottom:2.5rem;opacity:0;animation:fadeUp .8s ease .3s forwards;display:flex;align-items:center;gap:.6rem;}
 .rocky-tick{display:inline-block;width:8px;height:8px;background:var(--rocky);border-radius:50%;animation:blink 2s ease-in-out infinite;}
 .hero-name{font-family:var(--font-display);font-size:clamp(3.5rem,8vw,7rem);font-weight:800;line-height:.95;letter-spacing:-.02em;margin-bottom:2rem;opacity:0;animation:fadeUp .8s ease .5s forwards;}
@@ -66,7 +66,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:2rem 5rem;display:fl
 .btn-secondary{font-family:var(--font-mono);font-size:.75rem;color:var(--text-secondary);letter-spacing:.15em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--text-muted);padding-bottom:3px;transition:color .3s,border-color .3s;}
 .btn-secondary:hover{color:var(--rocky);border-color:var(--rocky);}
 
-.status-bar{position:absolute;bottom:calc(280px + 4rem);left:5rem;right:5rem;display:flex;gap:4rem;border-top:1px solid var(--border);padding-top:2rem;opacity:0;animation:fadeUp .8s ease 1.4s forwards;}
+.status-bar{position:absolute;bottom:calc(320px + 4rem);left:5rem;right:5rem;display:flex;gap:4rem;border-top:1px solid var(--border);padding-top:2rem;opacity:0;animation:fadeUp .8s ease 1.4s forwards;}
 .status-item{display:flex;flex-direction:column;gap:.4rem;}
 .status-label{font-family:var(--font-mono);font-size:.6rem;color:var(--text-muted);letter-spacing:.2em;text-transform:uppercase;}
 .status-value{font-family:var(--font-mono);font-size:.85rem;color:var(--rocky);}
@@ -89,6 +89,32 @@ section{position:relative;z-index:1;padding:10rem 5rem;}
 .rocky-msg{background:var(--hull);border:1px solid var(--border);border-left:4px solid var(--rocky);padding:2rem 2.5rem;margin:3.5rem 0;position:relative;}
 .rocky-msg::before{content:'TRANSMISSION FROM TAU CETI e';font-family:var(--font-mono);font-size:.6rem;color:var(--rocky);letter-spacing:.2em;position:absolute;top:-1rem;left:2rem;background:var(--hull);padding:0 .5rem;}
 .rocky-msg p{font-family:var(--font-mono);font-size:.85rem;color:var(--eridian);line-height:1.8;}
+
+/* ── PLANETS & EXPLORATION ── */
+#planets{background:linear-gradient(to bottom,transparent,var(--deep) 20%,var(--deep) 80%,transparent);}
+.planets-intro{max-width:700px;margin-bottom:5rem;color:var(--text-secondary);line-height:1.8;font-size:1rem;}
+.planets-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem;margin-bottom:5rem;}
+.planet-card{background:var(--hull);border:1px solid var(--border);padding:2rem;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%);position:relative;overflow:hidden;transition:all .4s;}
+.planet-card::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:radial-gradient(circle at 30% 30%,rgba(0,229,204,.1) 0%,transparent 60%);pointer-events:none;}
+.planet-card:hover{border-color:var(--border-glow);background:var(--panel);transform:translateY(-4px);box-shadow:0 0 25px rgba(0,229,204,.15);}
+.planet-icon{font-size:3rem;margin-bottom:1rem;display:block;filter:drop-shadow(0 0 10px rgba(0,229,204,.3));animation:float 3s ease-in-out infinite;}
+.planet-name{font-family:var(--font-display);font-size:1.3rem;font-weight:700;color:var(--text-primary);margin-bottom:.5rem;}
+.planet-type{font-family:var(--font-mono);font-size:.65rem;color:var(--text-muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:1rem;}
+.planet-desc{font-size:.9rem;color:var(--text-secondary);line-height:1.6;margin-bottom:1.5rem;}
+.planet-status{display:flex;align-items:center;gap:.5rem;font-family:var(--font-mono);font-size:.75rem;color:var(--rocky);}
+.planet-status::before{content:'●';color:var(--rocky);animation:pulse 2s ease-in-out infinite;}
+
+/* ── ASTROPHAGE THREAT ── */
+#astrophage{background:linear-gradient(to bottom,var(--deep) 0%,transparent 100%);}
+.astrophage-intro{max-width:700px;margin-bottom:5rem;color:var(--text-secondary);line-height:1.8;font-size:1rem;}
+.threat-meter{margin:3rem 0;padding:2rem;background:var(--hull);border:2px solid var(--astrophage);border-radius:4px;position:relative;}
+.threat-label{font-family:var(--font-mono);font-size:.7rem;color:var(--astrophage);text-transform:uppercase;margin-bottom:1rem;letter-spacing:.2em;}
+.threat-bar{width:100%;height:12px;background:var(--panel);border:1px solid var(--astrophage);position:relative;overflow:hidden;border-radius:2px;}
+.threat-fill{height:100%;background:linear-gradient(90deg,var(--astrophage) 0%,#ffb366 50%,var(--astrophage) 100%);width:68%;animation:threaten 2s ease-in-out infinite;border-radius:2px;}
+.threat-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;margin-top:2rem;}
+.stat-box{background:var(--panel);padding:1.5rem;border:1px solid var(--border);text-align:center;}
+.stat-value{font-family:var(--font-mono);font-size:1.3rem;color:var(--astrophage);margin-bottom:.5rem;}
+.stat-label{font-family:var(--font-mono);font-size:.65rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.1em;}
 
 .projects-intro{max-width:700px;margin-bottom:5rem;}
 .projects-intro p{color:var(--text-secondary);line-height:1.8;font-size:1rem;}
@@ -123,20 +149,72 @@ footer{position:relative;z-index:1;padding:4rem 5rem;border-top:1px solid var(--
 @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
 @keyframes blink{0%,100%{opacity:.7}50%{opacity:1;box-shadow:0 0 8px var(--rocky)}}
 @keyframes drift{0%{transform:translateY(0) translateX(0)}33%{transform:translateY(-8px) translateX(4px)}66%{transform:translateY(4px) translateX(-6px)}100%{transform:translateY(0) translateX(0)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes pulse{0%,100%{opacity:.6}50%{opacity:1}}
+@keyframes threaten{0%,100%{width:65%}50%{width:75%}}
 
 .reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease;}
 .reveal.visible{opacity:1;transform:translateY(0);}
 
 @media(max-width:900px){
-  nav{padding:1.5rem 2.5rem;}
-  section{padding:6rem 2.5rem;}
-  #hero{padding:0 2.5rem 200px;}
+  nav{padding:1.5rem 2rem;}
+  .nav-logo{font-size:.7rem;}
+  .nav-links{gap:1.5rem;flex-wrap:wrap;}
+  section{padding:5rem 2rem;}
+  #hero{padding:0 2rem 220px;}
+  .hero-name{font-size:clamp(2.5rem,7vw,5rem);}
+  .hero-tagline{font-size:clamp(.9rem,2vw,1.2rem);}
+  .status-bar{bottom:calc(220px + 3rem);left:2rem;right:2rem;gap:2rem;flex-wrap:wrap;}
+  .status-item{flex:1;min-width:120px;}
   .about-grid{grid-template-columns:1fr;gap:4rem;}
-  .project-item{grid-template-columns:1fr;gap:1.5rem;padding:2rem 2rem;}
+  .skills-grid{grid-template-columns:1fr;}
+  .project-item{grid-template-columns:1fr;gap:1.5rem;padding:2rem 1.5rem;}
   .project-tags{justify-content:flex-start;}
-  footer{flex-direction:column;gap:2rem;text-align:center;}
-  .status-bar{bottom:calc(200px + 2rem);left:2.5rem;right:2.5rem;gap:2rem;}
-  .nav-links{gap:2rem;}
+  .planets-grid{grid-template-columns:1fr;}
+  .planet-icon{font-size:2.5rem;}
+  .planet-name{font-size:1.1rem;}
+  footer{flex-direction:column;gap:2rem;text-align:center;padding:3rem 2rem;}
+  .footer-left,.footer-right{text-align:center;}
+  #contact{padding:8rem 2rem;}
+  .transmission-wrapper{padding:0;}
+  .contact-links{gap:1rem;}
+  .contact-link{padding:.85rem 1.5rem;font-size:.65rem;}
+  .frequency-visual{height:60px;margin:3rem auto;}
+}
+
+@media(max-width:640px){
+  nav{padding:1rem 1.5rem;}
+  .nav-logo{font-size:.65rem;}
+  .nav-links{gap:1rem;}
+  .nav-links a{font-size:.65rem;}
+  section{padding:3rem 1.5rem;}
+  #hero{padding:0 1.5rem 180px;}
+  .hero-name{font-size:clamp(2rem,6vw,3.5rem);}
+  .hero-tagline{font-size:clamp(.85rem,1.8vw,1rem);}
+  .hero-mission{gap:1rem;}
+  .btn-primary{padding:.8rem 1.5rem;font-size:.7rem;}
+  .status-bar{gap:1rem;bottom:calc(180px + 2rem);}
+  .status-label{font-size:.55rem;}
+  .status-value{font-size:.75rem;}
+  .section-title{font-size:clamp(1.8rem,4vw,2.5rem);margin-bottom:3rem;}
+  .project-item{padding:1.5rem 1rem;}
+  .project-num{font-size:.6rem;}
+  .project-title{font-size:1rem;}
+  .project-desc{font-size:.8rem;}
+  .project-tags{flex-wrap:wrap;gap:.4rem;}
+  .tag{padding:.2rem .6rem;font-size:.55rem;}
+  .planet-icon{font-size:2rem;}
+  .planet-name{font-size:1rem;}
+  .planet-desc{font-size:.8rem;}
+  .about-highlight{font-size:1.1rem;padding-left:1.5rem;margin:2rem 0;}
+  .skill-card{padding:1.2rem 1.5rem;}
+  .skill-name{font-size:.65rem;margin-bottom:.3rem;}
+  .skill-desc{font-size:.8rem;}
+  footer{padding:2rem 1.5rem;}
+  .footer-left,.footer-right{font-size:.6rem;}
+  #contact{padding:6rem 1.5rem;}
+  .contact-text{font-size:.95rem;}
+  .threat-meter{padding:1.5rem;margin:2rem 0;}
 }
 </style>
 </head>
@@ -148,7 +226,7 @@ footer{position:relative;z-index:1;padding:4rem 5rem;border-top:1px solid var(--
 <div class="grid-bg"></div>
 <canvas id="starfield"></canvas>
 
-<!-- GRACE & ROCKY SCENE STRIP -->
+<!-- GRACE & ROCKY SCENE STRIP WITH PLANETS -->
 <div id="scene-wrap"><canvas id="scene-canvas"></canvas></div>
 <div id="dialogue-bubble"></div>
 
@@ -156,6 +234,7 @@ footer{position:relative;z-index:1;padding:4rem 5rem;border-top:1px solid var(--
   <div class="nav-logo">ADR<span> // PORTFOLIO</span></div>
   <ul class="nav-links">
     <li><a href="#about">Log</a></li>
+    <li><a href="#planets">Planets</a></li>
     <li><a href="#projects">Missions</a></li>
     <li><a href="#contact">Transmit</a></li>
   </ul>
@@ -206,6 +285,124 @@ footer{position:relative;z-index:1;padding:4rem 5rem;border-top:1px solid var(--
         <div class="skill-card"><div class="skill-name">Research</div><div class="skill-desc">User interviews, usability testing, analysis</div></div>
         <div class="skill-card"><div class="skill-name">Motion</div><div class="skill-desc">CSS animation, micro-interactions, Lottie</div></div>
         <div class="skill-card"><div class="skill-name">Communication</div><div class="skill-desc">Clear, direct, kind — in any frequency</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="planets">
+  <div class="nebula" style="width:450px;height:450px;background:radial-gradient(circle,rgba(255,107,26,.08) 0%,transparent 70%);top:0;right:-50px;animation:drift 16s ease-in-out infinite;"></div>
+  <p class="section-eyebrow">Celestial Coordinates</p>
+  <h2 class="section-title reveal">Planets & Discoveries</h2>
+  <div class="planets-intro reveal">
+    <p>Grace and Rocky traversed the outer reaches of the Tau Ceti system, discovering worlds both hostile and wondrous. Each planet presented new challenges, mysteries, and opportunities for collaboration between two species learning to speak the same language.</p>
+  </div>
+  
+  <div class="planets-grid">
+    <div class="planet-card reveal">
+      <span class="planet-icon">🪨</span>
+      <h3 class="planet-name">Tau Ceti e</h3>
+      <div class="planet-type">Rocky's Home</div>
+      <p class="planet-desc">A vibrant, life-bearing world in the habitable zone. Rocky's species evolved here over millennia, developing a sophisticated language through complex resonance patterns.</p>
+      <div class="planet-status">Thriving Ecosystem</div>
+    </div>
+
+    <div class="planet-card reveal">
+      <span class="planet-icon">☄️</span>
+      <h3 class="planet-name">Eridani Prime</h3>
+      <div class="planet-type">The Infected World</div>
+      <p class="planet-desc">Once a thriving civilization. Now consumed by the Astrophage, a parasitic organism that feeds on stellar radiation. Grace and Rocky discovered the horrifying truth here.</p>
+      <div class="planet-status">Astrophage Contamination</div>
+    </div>
+
+    <div class="planet-card reveal">
+      <span class="planet-icon">❄️</span>
+      <h3 class="planet-name">Frozen Station</h3>
+      <div class="planet-type">Research Outpost</div>
+      <p class="planet-desc">A cryogenic research station in the outer reaches. Grace and Rocky found evidence of previous expeditions and crucial data about the Astrophage's origins.</p>
+      <div class="planet-status">Data Recovered</div>
+    </div>
+
+    <div class="planet-card reveal">
+      <span class="planet-icon">🌌</span>
+      <h3 class="planet-name">The Void</h3>
+      <div class="planet-type">Deep Space</div>
+      <p class="planet-desc">The vast emptiness between star systems. Here, Grace and Rocky faced isolation, uncertainty, and the weight of impossible choices that would define their bond.</p>
+      <div class="planet-status">Collaboration Deepened</div>
+    </div>
+
+    <div class="planet-card reveal">
+      <span class="planet-icon">⭐</span>
+      <h3 class="planet-name">Tau Ceti A</h3>
+      <div class="planet-type">The Star</div>
+      <p class="planet-desc">The life-giving star at the center of their world. Without it, all civilizations in this system would perish. Protecting it became their ultimate mission.</p>
+      <div class="planet-status">Under Threat</div>
+    </div>
+
+    <div class="planet-card reveal">
+      <span class="planet-icon">🔮</span>
+      <h3 class="planet-name">Stratt Station</h3>
+      <div class="planet-type">Command Center</div>
+      <p class="planet-desc">The tactical heart of the defense. Grace coordinated humanity's response while Rocky bridged the gap between two species fighting together for survival.</p>
+      <div class="planet-status">Mission Control</div>
+    </div>
+  </div>
+</section>
+
+<section id="astrophage">
+  <div class="nebula" style="width:500px;height:500px;background:radial-gradient(circle,rgba(255,107,26,.1) 0%,transparent 70%);top:50%;right:-100px;animation:drift 14s ease-in-out infinite reverse;"></div>
+  <p class="section-eyebrow">Threat Assessment</p>
+  <h2 class="section-title reveal">The Astrophage Crisis</h2>
+  <div class="astrophage-intro reveal">
+    <p>An ancient parasitic organism that feeds on stellar radiation, the Astrophage represents an existential threat to all life in the Tau Ceti system. What began as a localized contamination has become a cascading catastrophe spreading from world to world.</p>
+  </div>
+
+  <div class="threat-meter reveal">
+    <div class="threat-label">Astrophage Spread — System-Wide Contamination</div>
+    <div class="threat-bar">
+      <div class="threat-fill"></div>
+    </div>
+    <div class="threat-stats">
+      <div class="stat-box">
+        <div class="stat-value">68%</div>
+        <div class="stat-label">Spread Rate</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-value">12 Yrs</div>
+        <div class="stat-label">Till Crisis</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-value">3</div>
+        <div class="stat-label">Stars at Risk</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-value">∞</div>
+        <div class="stat-label">Lives at Stake</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="threat-meter reveal" style="margin-top:3rem;border-color:var(--rocky);background:rgba(0,229,204,.05);">
+    <div class="threat-label" style="color:var(--rocky);">Solution Status — Hail Mary Protocol</div>
+    <div class="threat-bar" style="border-color:var(--rocky);">
+      <div class="threat-fill" style="background:linear-gradient(90deg,var(--rocky) 0%,var(--eridian) 50%,var(--rocky) 100%);width:72%;animation:threaten 2s ease-in-out infinite;"></div>
+    </div>
+    <div class="threat-stats">
+      <div class="stat-box" style="border-color:var(--rocky);">
+        <div class="stat-value" style="color:var(--rocky);">72%</div>
+        <div class="stat-label">Progress</div>
+      </div>
+      <div class="stat-box" style="border-color:var(--rocky);">
+        <div class="stat-value" style="color:var(--rocky);">Grace + Rocky</div>
+        <div class="stat-label">United</div>
+      </div>
+      <div class="stat-box" style="border-color:var(--rocky);">
+        <div class="stat-value" style="color:var(--rocky);">2</div>
+        <div class="stat-label">Species</div>
+      </div>
+      <div class="stat-box" style="border-color:var(--rocky);">
+        <div class="stat-value" style="color:var(--rocky);">✓</div>
+        <div class="stat-label">Hope Intact</div>
       </div>
     </div>
   </div>
@@ -287,7 +484,7 @@ document.querySelectorAll('.project-item').forEach(it=>{
 });
 
 /* ══════════════════════════════════════════
-   GRACE & ROCKY SCENE ANIMATION
+   GRACE & ROCKY SCENE ANIMATION WITH PLANETS
 ══════════════════════════════════════════ */
 (function(){
   const sc=document.getElementById('scene-canvas');
@@ -342,6 +539,30 @@ document.querySelectorAll('.project-item').forEach(it=>{
   /* ── ROCKY state ── */
   let rX=0.74,rDir=-1,rWalk=0,rState='walk',rPauseT=0,rGlowing=false;
   const rockyX=()=>rX*W;
+
+  /* ── PLANETS in background (stationary) ── */
+  const planets=[
+    {x:0.15,y:0.25,r:20,name:'Tau Ceti e',col:'#7ee8f8'},
+    {x:0.35,y:0.15,r:18,name:'Eridani',col:'#ff6b1a'},
+    {x:0.65,y:0.35,r:15,name:'Void',col:'#00e5cc'},
+    {x:0.85,y:0.2,r:12,name:'Stratt',col:'#ffd97a'},
+  ];
+
+  function drawPlanets(){
+    planets.forEach(p=>{
+      const px=p.x*W,py=p.y*H;
+      const glow=.3+Math.sin(now()+p.x)*.2;
+      /* glow */
+      const g=c.createRadialGradient(px,py,0,px,py,p.r*3);
+      g.addColorStop(0,`rgba(${parseInt(p.col.slice(1,3),16)},${parseInt(p.col.slice(3,5),16)},${parseInt(p.col.slice(5,7),16)},${glow*.3})`);
+      g.addColorStop(1,'rgba(0,0,0,0)');
+      c.fillStyle=g;c.beginPath();c.arc(px,py,p.r*3,0,Math.PI*2);c.fill();
+      /* planet body */
+      c.fillStyle=p.col;c.beginPath();c.arc(px,py,p.r,0,Math.PI*2);c.fill();
+      /* shine */
+      c.fillStyle=`rgba(255,255,255,${glow*.6})`;c.beginPath();c.arc(px-p.r*.4,py-p.r*.4,p.r*.4,0,Math.PI*2);c.fill();
+    });
+  }
 
   /* ── Astrophage motes drifting across the scene ── */
   const motes=Array.from({length:20},()=>({
@@ -667,6 +888,7 @@ document.querySelectorAll('.project-item').forEach(it=>{
 
     c.clearRect(0,0,W,H);
 
+    drawPlanets();
     updateMotes();
     drawFloor();
 
@@ -682,7 +904,7 @@ document.querySelectorAll('.project-item').forEach(it=>{
     }else if(gState==='wave'){
       gWaveT+=dt;if(gWaveT>2.8){gState='walk';gDir=Math.random()>.5?1:-1;}
     }
-    breathT+=0; /* update inside updateBreath */
+    breathT+=0;
 
     /* ── Update Rocky ── */
     const RMIN=W*.54,RMAX=W*.93;
